@@ -6,14 +6,14 @@
     </div>
 
     <button class="edit-button" (click)="onEditClicked(true)">
-      <img class="edit-icon" src="/images/edit.svg" />
+      <img class="edit-icon" src="/images/edit.svg" alt="Edit quarterly goals" />
     </button>
   </div>
 
   @for (goal of quarterlyGoals; track goal.__id) {
     <div class="quarterly-sidebar-item-container">
 
-      <mat-checkbox
+      <mat-checkbox [aria-label]="goal.text"
         [checked]="goal.completed"
         (change)="checkGoal(goal.__id)">
       </mat-checkbox>
@@ -48,6 +48,7 @@
   }
 
   <div
+    type="button"
     class="add-quarterly-goal"
     (click)="onEditClicked(true)">
     + Add quarterly goal

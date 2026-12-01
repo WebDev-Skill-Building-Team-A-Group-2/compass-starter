@@ -39,6 +39,7 @@ export class QuarterlySidebarItemComponent implements OnInit {
   /*Code for example quarterly goals*/
   quarterlyGoals = QUARTERLYGOAL_DB;
   // --------------- COMPUTED DATA -----------------------
+  /*Get mock data from the databases*/
   getHashtag(id: string) {
     return this.hashtagDB.selectEntity(id);
   }

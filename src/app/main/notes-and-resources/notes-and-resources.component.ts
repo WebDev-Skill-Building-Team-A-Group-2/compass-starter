@@ -11,7 +11,7 @@ import { MatDialogRef, MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { QuarterlyGoalsModalComponent } from 'src/app/main/home/quarterly-goals/quarterly-goals-modal/quarterly-goals-modal.component';
 import { FormArray } from '@angular/forms';
-import { QuarterlyGoalData } from 'src/app/main/home/home.model';
+import { QuarterlyGoal } from '../../core/store/quarterly-goal/quarterly-goal.model';
 
 
 @Component({
@@ -52,17 +52,27 @@ export class NotesAndResourcesComponent implements OnInit {
   private dialogRef!: MatDialogRef<QuarterlyGoalsModalComponent>;
 
   // --------------- COMPUTED DATA -----------------------
-  //entities for longTermGoals and quarterlyGoals.
+  /*entities for longTermGoals and quarterlyGoals.*/
   longTermGoal = this.longTermGoalStore.selectEntity(this.goalId());
 
   quarterlyGoals = this.quarterlyGoalStore.entities;
   // --------------- EVENT HANDLING ----------------------
   
-  //Opening a dialog box when the goal is checked off.
-  onGoalToggled(goal: QuarterlyGoalData) {
-    goal.completed = !goal.completed;
+  /*Opening a dialog box when the goal is checked off.*/
+  async onGoalToggled(goal: QuarterlyGoal) {
+    const completed = !goal.completed;
+  
+    await this.quarterlyGoalStore.update(
+      goal.__id,
+      {
+        completed,
+      },
+    );
+  
     this._snackBar.open(
-      goal.completed ? 'Marked goal as complete' : 'Marked goal as incomplete',
+      completed
+        ? 'Marked goal as complete'
+        : 'Marked goal as incomplete',
       '',
       {
         duration: 3000,

@@ -7,7 +7,7 @@ import { BatchWriteService,
 import { QuarterlySidebarItemComponent } from 'src/app/main/notes-and-resources/quarterly-goals-sidebar/quarterly-sidebar-item/quarterly-sidebar-item.component';
 import { QuarterlyGoalStore } from 'src/app/core/store/quarterly-goal/quarterly-goal.store';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatDialog,MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { QuarterlyGoalsModalComponent } from 'src/app/main/home/quarterly-goals/quarterly-goals-modal/quarterly-goals-modal.component';
 import { QuarterlyGoalData } from 'src/app/main/home/home.model';
 import { FormArray } from '@angular/forms';
@@ -42,7 +42,7 @@ export class QuarterlyGoalsSidebarComponent implements OnInit {
   private dialogRef!: MatDialogRef<QuarterlyGoalsModalComponent>;
 
   // --------------- COMPUTED DATA -----------------------
-
+  /*Calling the store for quarterly goals*/
   quarterlyGoals = this.quarterlyGoalStore.entities;
 
   // --------------- EVENT HANDLING ----------------------

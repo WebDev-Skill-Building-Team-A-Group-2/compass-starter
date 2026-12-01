@@ -13,7 +13,7 @@ export const HASHTAG_DB = [
   {
     __id: 'ht1',
     __userId: USER_DB[0].__id,
-    name: 'coverletter',
+    name: 'class-algorithms',
     color: '#EE8B72',
     _createdAt: Timestamp.now(),
     _updatedAt: Timestamp.now(),
@@ -22,7 +22,7 @@ export const HASHTAG_DB = [
   {
     __id: 'ht2',
     __userId: USER_DB[0].__id,
-    name: 'apply',
+    name: 'apply-internships',
     color: '#2DBDB1',
     _createdAt: Timestamp.now(),
     _updatedAt: Timestamp.now(),
@@ -31,7 +31,7 @@ export const HASHTAG_DB = [
   {
     __id: 'ht3',
     __userId: USER_DB[0].__id,
-    name: 'interview',
+    name: 'interview-technical',
     color: '#FFB987',
     _createdAt: Timestamp.now(),
     _updatedAt: Timestamp.now(),
